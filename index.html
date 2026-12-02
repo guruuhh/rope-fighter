@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a1d">
+  <title>Traction Control — Arcade Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Traction Control home" onclick="return false">
+        <span class="brand-mark">TC</span>
+        <span>TRACTION<span class="brand-light">CONTROL</span></span>
+      </a>
+      <span class="edition">ARCADE MOTORSPORT · 01</span>
+    </header>
+
+    <section class="stage" aria-label="Traction Control game">
+      <canvas id="game-canvas" aria-label="Top-down racing game canvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-top">
+          <div class="hud-card race-meta">
+            <span class="eyebrow">RACE TIME</span>
+            <strong id="race-time">00:00.00</strong>
+          </div>
+          <div class="hud-card checkpoint-meta">
+            <span class="eyebrow">CHECKPOINT</span>
+            <strong id="checkpoint-value">1 / 3</strong>
+          </div>
+          <div class="hud-actions">
+            <button class="hud-button" id="pause-button">PAUSE</button>
+            <button class="hud-button icon-button" id="restart-button" aria-label="Restart race" title="Restart (R)">↻</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="speedometer">
+            <div class="speed-dial">
+              <span class="dial-tick tick-one"></span><span class="dial-tick tick-two"></span>
+              <span class="dial-tick tick-three"></span><span class="dial-tick tick-four"></span>
+              <span class="dial-tick tick-five"></span>
+              <span class="needle" id="speed-needle"></span>
+              <span class="dial-hub"></span>
+              <div class="speed-number"><strong id="speed-value">000</strong><small>KM/H</small></div>
+            </div>
+          </div>
+          <div class="traction-display">
+            <span class="eyebrow">TRACTION SYSTEM</span>
+            <strong id="traction-value">HIGH GRIP</strong>
+            <button id="traction-button" class="traction-button">SPACE · SWITCH</button>
+          </div>
+          <div class="lap-display">
+            <span class="eyebrow">LAP</span>
+            <strong id="lap-value">1 / 1</strong>
+          </div>
+        </div>
+      </div>
+
+      <section class="screen active" id="menu-screen">
+        <div class="menu-copy">
+          <div class="kicker"><span></span> FIND YOUR LINE</div>
+          <h1>TRACTION<br><em>CONTROL</em></h1>
+          <p>Grip up for the corners.<br>Let loose on the straights.</p>
+          <div class="menu-actions">
+            <button class="primary-button" id="play-button">START YOUR ENGINE <span>↗</span></button>
+            <button class="text-button" id="how-button">HOW TO PLAY <span>→</span></button>
+          </div>
+        </div>
+        <div class="menu-caption"><span class="caption-line"></span> TWO TRACKS. ONE PERFECT LINE.</div>
+        <div class="version-mark">TC<span> / </span>001</div>
+      </section>
+
+      <section class="screen" id="levels-screen">
+        <div class="panel level-panel">
+          <div class="kicker"><span></span> CHOOSE YOUR CIRCUIT</div>
+          <h2>Pick a <em>track.</em></h2>
+          <div class="level-cards">
+            <button class="level-card" id="level-1-button">
+              <span class="level-number">01 / OPEN</span>
+              <strong>Training<br>Track</strong>
+              <span class="level-description">Wide roads · flowing corners</span>
+              <span class="level-footer">MEDIUM <b>SELECT TRACK ↗</b></span>
+            </button>
+            <button class="level-card challenge-card" id="level-2-button">
+              <span class="level-number">02 / PRO</span>
+              <strong>Challenge<br>Track</strong>
+              <span class="level-description">Tight turns · moving blockers</span>
+              <span class="level-footer"><span id="level-2-lock">COMPLETE LEVEL 1 TO UNLOCK</span><b>SELECT ↗</b></span>
+            </button>
+          </div>
+          <button class="text-button back-button" id="levels-back">← MAIN MENU</button>
+        </div>
+      </section>
+
+      <section class="screen" id="how-screen">
+        <div class="panel how-panel">
+          <div class="kicker"><span></span> THE DRIVER'S BRIEFING</div>
+          <h2>Master the <em>grip.</em></h2>
+          <div class="briefing-grid">
+            <div class="briefing-item"><b>01</b><strong>HIGH TRACTION</strong><p>More grip and sharper turns. Best for corners, braking zones, and getting your car back under control.</p></div>
+            <div class="briefing-item"><b>02</b><strong>LOW TRACTION</strong><p>More speed, less grip. Use it on straights; expect wider turns and a little drift if you push too hard.</p></div>
+            <div class="briefing-item"><b>03</b><strong>CONTROLS</strong><p>WASD or arrow keys to drive. SPACE switches grip, R restarts, and ESC pauses. Touch controls are available on mobile.</p></div>
+            <div class="briefing-item"><b>04</b><strong>THE RACE</strong><p>Pass each glowing checkpoint in order, then cross the start line. Stay on the road and avoid the challenge-track blockers.</p></div>
+          </div>
+          <button class="text-button back-button" id="how-back">← BACK</button>
+        </div>
+      </section>
+
+      <section class="screen pause-screen" id="pause-screen">
+        <div class="modal-card">
+          <div class="kicker"><span></span> TAKE A BREATHER</div>
+          <h2>Race <em>paused.</em></h2>
+          <p>Your track is waiting.</p>
+          <button class="primary-button" id="resume-button">BACK TO RACE <span>→</span></button>
+          <button class="text-button" id="quit-button">QUIT TO MENU</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="victory-screen">
+        <div class="modal-card">
+          <div class="kicker"><span></span> CHECKERED FLAG</div>
+          <h2 id="result-title">RACE COMPLETE</h2>
+          <p id="result-copy">All checkpoints cleared.</p>
+          <div class="result-stats"><span>YOUR TIME <strong id="result-time">00:00.00</strong></span><span id="result-best">BEST --:--.--</span></div>
+          <button class="primary-button" id="next-level-button">NEXT CIRCUIT <span>↗</span></button>
+          <button class="text-button" id="victory-menu-button">MAIN MENU</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="gameover-screen">
+        <div class="modal-card">
+          <div class="kicker"><span></span> OFF THE LINE</div>
+          <h2 id="failure-title">RACE FAILED</h2>
+          <p id="failure-copy">You ran too far off the track. Reset your line and try again.</p>
+          <div class="result-stats"><span>TIME ON TRACK <strong id="failure-time">00:00.00</strong></span><span id="failure-best">KEEP IT ON THE ROAD</span></div>
+          <button class="primary-button" id="retry-button">TRY AGAIN <span>↻</span></button>
+          <button class="text-button" id="gameover-menu-button">MAIN MENU</button>
+        </div>
+      </section>
+
+      <div class="touch-controls" aria-label="Touch driving controls">
+        <div class="steer-controls">
+          <button data-control="left" aria-label="Steer left">←</button>
+          <button data-control="right" aria-label="Steer right">→</button>
+        </div>
+        <div class="pedal-controls">
+          <button id="mobile-traction" class="mobile-grip">HIGH GRIP</button>
+          <button data-control="brake" class="brake-control">BRAKE</button>
+          <button data-control="accelerate" class="accelerate-control">GO</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <span>BUILT FOR THE PERFECT LINE</span>
+      <span class="keyboard-hint">WASD / ARROWS <i>·</i> SPACE TO SWITCH GRIP <i>·</i> R TO RESTART</span>
+      <span>© TC MOTORSPORT</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

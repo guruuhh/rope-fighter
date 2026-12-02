@@ -1,0 +1,437 @@
+:root {
+  color-scheme: dark;
+  --ink: #edf2eb;
+  --muted: #9ca8a3;
+  --panel: #151f22;
+  --accent: #c6f36b;
+  --line: rgba(235, 244, 236, 0.14);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(35, 57, 55, 0.55), transparent 62%),
+    #101719;
+}
+
+button { font: inherit; }
+
+.game-shell {
+  width: min(1120px, calc(100vw - 56px));
+  padding: 18px 0 14px;
+}
+
+.topbar, .footer {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar { padding: 0 2px 13px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  color: #17201c;
+  background: var(--accent);
+  font-family: "Arial Narrow", Impact, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  transform: skew(-8deg);
+}
+.brand-light { margin-left: 4px; color: #84928c; font-weight: 600; }
+.edition, .footer, .eyebrow, .kicker, .level-number, .level-footer, .result-stats {
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: 1.1px;
+}
+.edition { color: #798783; font-size: 9px; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1100 / 720;
+  overflow: hidden;
+  border: 1px solid rgba(228, 238, 231, .16);
+  border-radius: 5px;
+  background: #244834;
+  box-shadow: 0 24px 75px rgba(0,0,0,.34), 0 2px 0 rgba(255,255,255,.025) inset;
+  isolation: isolate;
+}
+
+#game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  overflow: auto;
+  background: linear-gradient(90deg, rgba(10,18,19,.78), rgba(11,18,19,.17) 67%, rgba(12,19,20,.08));
+}
+.screen.active { display: flex; }
+
+.menu-copy {
+  position: relative;
+  width: 55%;
+  padding: clamp(42px, 7.5vw, 94px) 0 0 clamp(32px, 7.3vw, 88px);
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 500;
+}
+.kicker > span {
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+}
+h1, h2, p { margin-top: 0; }
+h1 {
+  margin: 17px 0 11px;
+  font-family: "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(54px, 8.3vw, 96px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: .78;
+}
+h1 em, h2 em { color: var(--accent); font-style: normal; }
+.menu-copy > p, .modal-card > p {
+  color: #c2cec7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.menu-actions { display: flex; align-items: center; gap: 22px; margin-top: 23px; }
+.primary-button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 2px;
+  color: #17201d;
+  background: var(--accent);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: background .18s ease, transform .18s ease;
+}
+.primary-button span { margin-left: 14px; font-size: 15px; }
+.primary-button:hover { background: #d7ff88; transform: translateY(-2px); }
+.text-button {
+  padding: 8px 0;
+  border: 0;
+  color: #d7dfd8;
+  background: transparent;
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.text-button span { margin-left: 8px; color: var(--accent); font-size: 14px; }
+.text-button:hover { color: var(--accent); }
+.menu-caption, .version-mark {
+  position: absolute;
+  bottom: 27px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+  color: #c6d0c8;
+}
+.menu-caption { left: clamp(32px, 7.3vw, 88px); display: flex; align-items: center; gap: 9px; }
+.caption-line { width: 24px; height: 1px; background: var(--accent); }
+.version-mark { right: 25px; color: #a7b2ac; }
+.version-mark span { color: var(--accent); }
+
+.panel {
+  width: 100%;
+  padding: clamp(26px, 5vw, 57px) clamp(30px, 7vw, 78px);
+  background: linear-gradient(90deg, rgba(13,21,22,.95), rgba(13,21,22,.84) 64%, rgba(13,21,22,.36));
+}
+.level-panel h2, .how-panel h2, .modal-card h2 {
+  margin: 11px 0 22px;
+  font-family: "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(37px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: .95;
+}
+.level-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.level-card {
+  min-height: 200px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--ink);
+  border: 1px solid rgba(232,239,232,.16);
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(46,66,57,.83), rgba(24,36,35,.95));
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, opacity .2s;
+}
+.level-card:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-3px); }
+.level-card:disabled { cursor: not-allowed; opacity: .63; }
+.challenge-card { background: linear-gradient(135deg, rgba(65,49,41,.85), rgba(28,33,32,.96)); }
+.level-number { color: var(--accent); font-size: 8px; }
+.level-card > strong {
+  margin: 12px 0 7px;
+  font-family: "Arial Narrow", Impact, sans-serif;
+  font-size: 31px;
+  line-height: .9;
+  text-transform: uppercase;
+}
+.level-description { color: #aeb9b3; font-size: 9px; }
+.level-footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid rgba(235,244,236,.12);
+  color: #bdc9c1;
+  font-size: 7px;
+}
+.level-footer b { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.back-button { margin-top: 11px; }
+
+.how-panel { padding-top: clamp(30px, 5vw, 55px); }
+.how-panel h2 { margin-bottom: 20px; }
+.briefing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; }
+.briefing-item { position: relative; padding-left: 32px; }
+.briefing-item > b {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  color: var(--accent);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+}
+.briefing-item strong { font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: 1px; }
+.briefing-item p { margin: 6px 0 0; color: #a9b5ae; font-size: 10px; line-height: 1.6; }
+.how-panel .back-button { margin-top: 20px; }
+
+.pause-screen, .result-screen { align-items: center; justify-content: center; background: rgba(8,15,16,.72); backdrop-filter: blur(5px); }
+.modal-card {
+  width: min(390px, calc(100% - 38px));
+  padding: 32px;
+  border: 1px solid rgba(223,238,226,.18);
+  border-radius: 3px;
+  background: rgba(18,28,29,.97);
+  box-shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+.modal-card h2 { margin: 15px 0 8px; font-size: 43px; }
+.modal-card > p { margin-bottom: 18px; font-size: 11px; }
+.modal-card .primary-button { width: 100%; }
+.modal-card .text-button { display: block; margin: 12px auto 0; }
+.result-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 21px 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: #9eaaa3;
+  font-size: 8px;
+}
+.result-stats span { display: flex; flex-direction: column; gap: 6px; }
+.result-stats strong { color: var(--ink); font-size: 13px; }
+
+.hud { position: absolute; inset: 0; z-index: 2; display: none; pointer-events: none; }
+.hud.visible { display: block; }
+.hud-top { position: absolute; top: 17px; left: 19px; right: 19px; display: flex; gap: 9px; align-items: flex-start; }
+.hud-card {
+  min-width: 105px;
+  padding: 10px 12px;
+  border: 1px solid rgba(238,245,237,.18);
+  border-radius: 2px;
+  background: rgba(14,22,23,.78);
+  backdrop-filter: blur(8px);
+}
+.eyebrow { display: block; color: #a3b1a9; font-size: 7px; }
+.hud-card strong { display: block; margin-top: 5px; font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 500; }
+.hud-actions { display: flex; gap: 6px; margin-left: auto; pointer-events: auto; }
+.hud-button {
+  min-width: 60px;
+  height: 34px;
+  border: 1px solid rgba(238,245,237,.25);
+  border-radius: 2px;
+  color: var(--ink);
+  background: rgba(14,22,23,.8);
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+.hud-button:hover { border-color: var(--accent); color: var(--accent); }
+.icon-button { min-width: 34px; font-size: 21px; line-height: 1; }
+.hud-bottom { position: absolute; bottom: 18px; left: 18px; right: 18px; display: flex; align-items: flex-end; justify-content: space-between; }
+.speedometer {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(238,245,237,.18);
+  border-radius: 50%;
+  background: rgba(14,22,23,.8);
+  backdrop-filter: blur(7px);
+}
+.speed-dial { position: relative; width: 78px; height: 78px; border: 1px solid rgba(223,238,226,.11); border-radius: 50%; }
+.speed-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 6px; }
+.speed-number strong { font-family: Consolas, "Courier New", monospace; font-size: 21px; line-height: 1; }
+.speed-number small { margin-top: 4px; color: #9fac9f; font-family: Consolas, "Courier New", monospace; font-size: 6px; letter-spacing: 1px; }
+.needle {
+  position: absolute;
+  top: 37px;
+  left: 38px;
+  z-index: 1;
+  width: 2px;
+  height: 27px;
+  background: var(--accent);
+  transform: rotate(-132deg);
+  transform-origin: 1px 2px;
+  transition: transform .15s ease;
+}
+.dial-hub { position: absolute; z-index: 2; top: 36px; left: 35px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.dial-tick { position: absolute; width: 3px; height: 7px; background: #adb9b1; }
+.tick-one { top: 15px; left: 11px; transform: rotate(-55deg); }
+.tick-two { top: 4px; left: 36px; transform: rotate(-18deg); }
+.tick-three { top: 14px; right: 9px; transform: rotate(28deg); }
+.tick-four { right: 4px; bottom: 19px; transform: rotate(60deg); }
+.tick-five { bottom: 7px; left: 21px; transform: rotate(-65deg); }
+.traction-display, .lap-display {
+  min-width: 142px;
+  padding: 10px 13px;
+  border: 1px solid rgba(238,245,237,.18);
+  border-radius: 2px;
+  background: rgba(14,22,23,.8);
+  backdrop-filter: blur(7px);
+}
+.traction-display { margin: 0 auto 0 12px; }
+.traction-display > strong, .lap-display > strong { display: block; margin: 5px 0; font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+#traction-value { color: #78e1ab; }
+#traction-value.low { color: #f3bb62; }
+.traction-button {
+  padding: 0;
+  border: 0;
+  color: #a8b4ad;
+  background: transparent;
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7px;
+  letter-spacing: .7px;
+  pointer-events: auto;
+}
+.traction-button:hover { color: var(--accent); }
+.lap-display { min-width: 75px; text-align: right; }
+.touch-controls { display: none; }
+.footer { height: 35px; color: #71807a; font-size: 7px; }
+.footer i { padding: 0 5px; color: var(--accent); font-style: normal; }
+
+@media (max-width: 700px) {
+  .game-shell { width: calc(100vw - 20px); padding-top: 8px; }
+  .topbar { height: 35px; padding-bottom: 8px; }
+  .brand { gap: 7px; font-size: 10px; letter-spacing: 1px; }
+  .brand-mark { width: 25px; height: 25px; font-size: 14px; }
+  .edition { font-size: 7px; }
+  .stage { aspect-ratio: 1100 / 720; }
+  .menu-copy { width: 70%; padding: 11% 0 0 7%; }
+  .menu-copy > p { font-size: 10px; }
+  .menu-actions { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 13px; }
+  .primary-button { min-height: 36px; padding: 0 11px; font-size: 8px; }
+  .menu-caption { bottom: 14px; left: 7%; font-size: 6px; }
+  .version-mark { right: 10px; bottom: 14px; font-size: 6px; }
+  .panel { padding: 22px 6%; }
+  .level-panel h2, .how-panel h2 { margin-bottom: 15px; }
+  .level-card { min-height: 157px; padding: 12px; }
+  .level-card > strong { font-size: 25px; }
+  .level-description { font-size: 8px; }
+  .level-footer { flex-wrap: wrap; font-size: 6px; }
+  .briefing-grid { gap: 12px; }
+  .briefing-item p { font-size: 8px; }
+  .hud-top { top: 7px; left: 7px; right: 7px; gap: 5px; }
+  .hud-card { min-width: 75px; padding: 6px 7px; }
+  .eyebrow { font-size: 6px; }
+  .hud-card strong { font-size: 10px; }
+  .hud-button { min-width: 45px; height: 27px; font-size: 7px; }
+  .icon-button { min-width: 27px; font-size: 17px; }
+  .hud-bottom { bottom: 7px; left: 7px; right: 7px; }
+  .speedometer { width: 66px; height: 66px; }
+  .speed-dial { width: 55px; height: 55px; }
+  .speed-number strong { font-size: 15px; }
+  .speed-number small { font-size: 5px; }
+  .needle { top: 25px; left: 26px; height: 20px; }
+  .dial-hub { top: 24px; left: 23px; width: 7px; height: 7px; }
+  .traction-display, .lap-display { min-width: auto; padding: 6px 8px; }
+  .traction-display { margin-left: 6px; }
+  .traction-display > strong, .lap-display > strong { margin: 3px 0; font-size: 9px; }
+  .traction-button { font-size: 6px; }
+  .lap-display { min-width: 50px; }
+  .footer { height: 27px; font-size: 6px; }
+  .footer > span:first-child, .footer > span:last-child { display: none; }
+  .footer { justify-content: center; }
+}
+
+@media (pointer: coarse) and (max-width: 900px) {
+  .touch-controls.visible { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 13px 83px; pointer-events: none; }
+  .steer-controls, .pedal-controls { display: flex; align-items: flex-end; gap: 7px; pointer-events: auto; }
+  .pedal-controls { align-items: center; flex-direction: column; }
+  .touch-controls button {
+    min-width: 42px;
+    height: 42px;
+    border: 1px solid rgba(235,245,235,.35);
+    border-radius: 50%;
+    color: #f0f3e8;
+    background: rgba(15,24,24,.76);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    touch-action: none;
+    user-select: none;
+  }
+  .touch-controls button.pressed { color: #18201d; border-color: var(--accent); background: var(--accent); }
+  .touch-controls .accelerate-control { width: 52px; height: 52px; color: #17201d; border-color: var(--accent); background: var(--accent); font-weight: 800; }
+  .touch-controls .brake-control, .touch-controls .mobile-grip { width: 43px; height: 28px; min-width: 60px; border-radius: 3px; font-size: 7px; }
+  .touch-controls .mobile-grip { color: #16231b; border-color: #77dfaa; background: #77dfaa; }
+  .touch-controls .mobile-grip.low { color: #241e14; border-color: #f3bb62; background: #f3bb62; }
+}
+
+@media (max-width: 470px) {
+  .menu-copy { padding-top: 9%; }
+  h1 { font-size: 48px; }
+  .kicker { font-size: 7px; }
+  .level-cards { gap: 8px; }
+  .level-card { min-height: 147px; padding: 9px; }
+  .level-card > strong { font-size: 22px; }
+  .level-footer { letter-spacing: .3px; }
+  .briefing-grid { grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+  .briefing-item { padding-left: 22px; }
+  .briefing-item strong { font-size: 7px; }
+  .briefing-item p { font-size: 7px; }
+  .how-panel { padding-top: 18px; }
+}
