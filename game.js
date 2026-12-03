@@ -69,6 +69,8 @@
     }
   };
 
+  const previewTrack = makeTrack(trackData[1]);
+
   function makeTrack(data) {
     const points = data.points.map(([x, y]) => ({ x, y }));
     const samples = [];
@@ -517,10 +519,9 @@
   }
 
   function drawPreviewTrack() {
-    const preview = makeTrack(trackData[1]);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    pathOnCanvas(preview.samples);
+    pathOnCanvas(previewTrack.samples);
     ctx.strokeStyle = "#aaa48a";
     ctx.lineWidth = 115;
     ctx.stroke();
@@ -530,7 +531,7 @@
     ctx.setLineDash([18, 19]);
     ctx.strokeStyle = "rgba(240,239,222,.6)";
     ctx.lineWidth = 2;
-    pathOnCanvas(preview.samples);
+    pathOnCanvas(previewTrack.samples);
     ctx.stroke();
     ctx.setLineDash([]);
     drawCar(190, 245, 0, "high");
