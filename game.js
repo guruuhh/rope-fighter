@@ -174,6 +174,14 @@
     hud.classList.toggle("visible", inGame);
     touchControls.classList.toggle("visible", inGame && window.matchMedia("(pointer: coarse)").matches);
     if (name === "levels") refreshUnlock();
+    const focusTargets = {
+      menu: "#play-button",
+      levels: "#levels-screen h2",
+      how: "#how-screen h2",
+      game: "#pause-button"
+    };
+    const focusTarget = focusTargets[name];
+    if (focusTarget) document.querySelector(focusTarget).focus();
   }
 
   function refreshUnlock() {
