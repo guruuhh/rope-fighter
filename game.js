@@ -249,6 +249,12 @@
     };
   }
 
+  function clearInputs() {
+    keys.clear();
+    Object.keys(held).forEach(key => { held[key] = false; });
+    document.querySelectorAll("[data-control]").forEach(button => button.classList.remove("pressed"));
+  }
+
   function update(dt) {
     if (!player || paused || screen !== "game") return;
     const input = controlState();
@@ -679,8 +685,12 @@
     keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key);
   });
   window.addEventListener("blur", () => {
-    keys.clear();
-    Object.keys(held).forEach(key => { held[key] = false; });
+    clearInputs();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "hidden") return;
+    clearInputs();
+    if (screen === "game") setPaused(true);
   });
   window.addEventListener("resize", resize);
 
