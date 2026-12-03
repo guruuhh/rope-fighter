@@ -446,3 +446,7 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
   .briefing-item p { font-size: 7px; }
   .how-panel { padding-top: 18px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
