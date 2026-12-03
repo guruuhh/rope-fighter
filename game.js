@@ -211,6 +211,7 @@
   function setPaused(value) {
     if (screen !== "game") return;
     paused = value;
+    if (paused) clearInputs();
     document.querySelector("#pause-screen").classList.toggle("active", paused);
     pauseButton.textContent = paused ? "RESUME" : "PAUSE";
   }
