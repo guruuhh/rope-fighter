@@ -443,6 +443,7 @@
       document.querySelector("#failure-best").textContent = "KEEP IT ON THE ROAD";
       document.querySelector("#next-level-button").hidden = true;
       showScreen("gameover");
+      document.querySelector("#failure-title").focus();
       return;
     }
     const key = String(level);
@@ -460,6 +461,7 @@
     document.querySelector("#result-best").textContent = `BEST ${formatTime(bestTimes[key])}`;
     document.querySelector("#next-level-button").hidden = level !== 1;
     showScreen("victory");
+    document.querySelector("#result-title").focus();
   }
 
   function draw() {
