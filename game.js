@@ -114,20 +114,22 @@
   function pointAt(progress) {
     const target = ((progress % 1) + 1) % 1 * track.length;
     let low = 0;
-    let high = track.samples.length - 1;
+    let high = track.samples.length;
     while (low < high) {
       const mid = Math.floor((low + high) / 2);
       if (track.samples[mid].distance < target) low = mid + 1;
       else high = mid;
     }
-    const sample = track.samples[low];
-    const prev = track.samples[(low - 1 + track.samples.length) % track.samples.length];
-    const span = sample.distance - prev.distance;
-    const amount = span > 0 ? (target - prev.distance) / span : 0;
+    const before = track.samples[(low - 1 + track.samples.length) % track.samples.length];
+    const after = track.samples[low % track.samples.length];
+    const startDistance = low === 0 ? before.distance - track.length : before.distance;
+    const endDistance = low === track.samples.length ? track.length : after.distance;
+    const span = endDistance - startDistance;
+    const amount = span > 0 ? (target - startDistance) / span : 0;
     return {
-      x: prev.x + (sample.x - prev.x) * amount,
-      y: prev.y + (sample.y - prev.y) * amount,
-      angle: sample.angle,
+      x: before.x + (after.x - before.x) * amount,
+      y: before.y + (after.y - before.y) * amount,
+      angle: after.angle,
       progress
     };
   }
