@@ -230,7 +230,8 @@
     speedNeedle.style.transform = `rotate(${(-132 + Math.min(speed, 220) / 220 * 264)}deg)`;
     clock.textContent = formatTime(raceTime);
     lapReadout.textContent = `${Math.min(lap + 1, 1)} / 1`;
-    checkpointReadout.textContent = `${Math.min(checkpointIndex + 1, 3)} / 3`;
+    const checkpointText = `${Math.min(checkpointIndex + 1, 3)} / 3`;
+    if (checkpointReadout.textContent !== checkpointText) checkpointReadout.textContent = checkpointText;
     tractionReadout.textContent = player.traction === "high" ? "HIGH GRIP" : "LOW GRIP";
     tractionReadout.classList.toggle("low", player.traction === "low");
     tractionButton.classList.toggle("low", player.traction === "low");
