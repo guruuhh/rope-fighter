@@ -231,8 +231,10 @@
     tractionReadout.textContent = player.traction === "high" ? "HIGH GRIP" : "LOW GRIP";
     tractionReadout.classList.toggle("low", player.traction === "low");
     tractionButton.classList.toggle("low", player.traction === "low");
+    tractionButton.setAttribute("aria-pressed", String(player.traction === "low"));
     mobileTraction.textContent = player.traction === "high" ? "HIGH GRIP" : "LOW GRIP";
     mobileTraction.classList.toggle("low", player.traction === "low");
+    mobileTraction.setAttribute("aria-pressed", String(player.traction === "low"));
   }
 
   function formatTime(seconds) {
