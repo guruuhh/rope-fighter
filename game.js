@@ -750,15 +750,30 @@
     button.addEventListener("pointerup", release);
     button.addEventListener("pointercancel", release);
     button.addEventListener("lostpointercapture", release);
+    button.addEventListener("keydown", event => {
+      if (![" ", "Enter"].includes(event.key) || event.repeat) return;
+      event.preventDefault();
+      held[control] = true;
+      button.classList.add("pressed");
+    });
+    button.addEventListener("keyup", event => {
+      if ([" ", "Enter"].includes(event.key)) release(event);
+    });
+    button.addEventListener("blur", () => {
+      held[control] = false;
+      button.classList.remove("pressed");
+    });
   });
 
   window.addEventListener("keydown", event => {
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     const firstPress = !event.repeat;
+    const target = event.target;
+    const isDrivingButton = target instanceof Element && target.closest("[data-control]");
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
     if (firstPress && key === "Escape" && screen === "game") setPaused(!paused);
     if (firstPress && key === "r" && screen === "game") resetRace();
-    if (firstPress && event.code === "Space") toggleTraction();
+    if (firstPress && event.code === "Space" && !isDrivingButton) toggleTraction();
     if (firstPress && screen === "game" && !paused && drivingKeys.has(key)) keys.add(key);
   });
   window.addEventListener("keyup", event => {
