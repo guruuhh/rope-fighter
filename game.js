@@ -184,6 +184,22 @@
     if (focusTarget) document.querySelector(focusTarget).focus();
   }
 
+  function trapDialogFocus(event) {
+    if (event.key !== "Tab") return;
+    const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled):not([hidden])")];
+    if (!buttons.length) return;
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    const activeIsButton = buttons.includes(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || !activeIsButton)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !activeIsButton)) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function refreshUnlock() {
     unlockLabel.textContent = unlockedLevel > 1 ? "UNLOCKED" : "COMPLETE LEVEL 1 TO UNLOCK";
     document.querySelector("#level-2-button").disabled = unlockedLevel < 2;
@@ -705,19 +721,8 @@
   document.querySelector("#restart-button").addEventListener("click", resetRace);
   pauseButton.addEventListener("click", () => setPaused(!paused));
   document.querySelector("#resume-button").addEventListener("click", () => setPaused(false));
-  document.querySelector("#pause-screen").addEventListener("keydown", event => {
-    if (event.key !== "Tab" || !paused) return;
-    const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")];
-    const first = buttons[0];
-    const last = buttons[buttons.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
+  document.querySelectorAll(".pause-screen, .result-screen")
+    .forEach(dialog => dialog.addEventListener("keydown", trapDialogFocus));
   document.querySelector("#quit-button").addEventListener("click", () => {
     setPaused(false);
     showScreen("menu");
