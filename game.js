@@ -220,6 +220,8 @@
     if (paused) clearInputs();
     document.querySelector("#pause-screen").classList.toggle("active", paused);
     pauseButton.textContent = paused ? "RESUME" : "PAUSE";
+    if (paused) document.querySelector("#resume-button").focus();
+    else pauseButton.focus();
   }
 
   function toggleTraction() {
@@ -698,6 +700,7 @@
   document.querySelector("#quit-button").addEventListener("click", () => {
     setPaused(false);
     showScreen("menu");
+    document.querySelector("#play-button").focus();
   });
   tractionButton.addEventListener("click", toggleTraction);
   mobileTraction.addEventListener("click", toggleTraction);
