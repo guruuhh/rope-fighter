@@ -31,7 +31,7 @@
   let screen = "menu";
   let paused = false;
   let level = 1;
-  let unlockedLevel = Number(localStorage.getItem("traction-unlocked") || 1);
+  let unlockedLevel = loadUnlockedLevel();
   let bestTimes = loadBestTimes();
   let usedLowTraction = false;
   let track;
@@ -265,6 +265,14 @@
       console.warn("Ignoring invalid saved best-time entries.");
     }
     return Object.fromEntries(validEntries);
+  }
+
+  function loadUnlockedLevel() {
+    const stored = localStorage.getItem("traction-unlocked");
+    if (stored === null || stored === "1") return 1;
+    if (stored === "2") return 2;
+    console.warn("Ignoring invalid saved level unlock.");
+    return 1;
   }
 
   function controlState() {
