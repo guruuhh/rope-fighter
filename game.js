@@ -697,6 +697,19 @@
   document.querySelector("#restart-button").addEventListener("click", resetRace);
   pauseButton.addEventListener("click", () => setPaused(!paused));
   document.querySelector("#resume-button").addEventListener("click", () => setPaused(false));
+  document.querySelector("#pause-screen").addEventListener("keydown", event => {
+    if (event.key !== "Tab" || !paused) return;
+    const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")];
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   document.querySelector("#quit-button").addEventListener("click", () => {
     setPaused(false);
     showScreen("menu");

@@ -110,11 +110,11 @@
         </div>
       </section>
 
-      <section class="screen pause-screen" id="pause-screen">
+      <section class="screen pause-screen" id="pause-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-describedby="pause-description">
         <div class="modal-card">
           <div class="kicker"><span></span> TAKE A BREATHER</div>
-          <h2>Race <em>paused.</em></h2>
-          <p>Your track is waiting.</p>
+          <h2 id="pause-title">Race <em>paused.</em></h2>
+          <p id="pause-description">Your track is waiting.</p>
           <button class="primary-button" id="resume-button">BACK TO RACE <span>→</span></button>
           <button class="text-button" id="quit-button">QUIT TO MENU</button>
         </div>
