@@ -179,6 +179,12 @@
   function refreshUnlock() {
     unlockLabel.textContent = unlockedLevel > 1 ? "UNLOCKED" : "COMPLETE LEVEL 1 TO UNLOCK";
     document.querySelector("#level-2-button").disabled = unlockedLevel < 2;
+    document.querySelector("#level-1-best").textContent = bestTimes["1"] === undefined
+      ? "BEST --:--.--"
+      : `BEST ${formatTime(bestTimes["1"])}`;
+    document.querySelector("#level-2-best").textContent = bestTimes["2"] === undefined
+      ? "BEST --:--.--"
+      : `BEST ${formatTime(bestTimes["2"])}`;
   }
 
   function startRace(which) {
@@ -242,9 +248,10 @@
   }
 
   function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    const hundredths = Math.floor((seconds % 1) * 100);
+    const totalHundredths = Math.floor(seconds * 100 + 1e-7);
+    const mins = Math.floor(totalHundredths / 6000);
+    const secs = Math.floor(totalHundredths / 100) % 60;
+    const hundredths = totalHundredths % 100;
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}`;
   }
 

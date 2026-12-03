@@ -209,6 +209,13 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
   text-transform: uppercase;
 }
 .level-description { color: #aeb9b3; font-size: 9px; }
+.level-best {
+  margin-top: 5px;
+  color: #d3ddd6;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7px;
+  letter-spacing: .5px;
+}
 .level-footer {
   width: 100%;
   margin-top: auto;
