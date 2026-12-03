@@ -21,6 +21,7 @@
   const mobileTraction = document.querySelector("#mobile-traction");
   const PI2 = Math.PI * 2;
   const keys = new Set();
+  const drivingKeys = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s"]);
   const held = { left: false, right: false, accelerate: false, brake: false };
   const particles = [];
   const skidMarks = [];
@@ -212,6 +213,7 @@
   }
 
   function startRace(which) {
+    clearInputs();
     level = which;
     track = makeTrack(trackData[level]);
     const start = pointAt(0.015);
@@ -462,6 +464,7 @@
   }
 
   function finishRace(won, failureMessage) {
+    clearInputs();
     if (!won) {
       document.querySelector("#failure-title").textContent = "RACE FAILED";
       document.querySelector("#failure-copy").textContent = failureMessage || "You ran too far off the track. Reset your line and try again.";
@@ -751,11 +754,12 @@
 
   window.addEventListener("keydown", event => {
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    const firstPress = !event.repeat;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
-    if (key === "Escape" && screen === "game") setPaused(!paused);
-    if (key === "r" && screen === "game") resetRace();
-    if (event.code === "Space" && !event.repeat) toggleTraction();
-    keys.add(key);
+    if (firstPress && key === "Escape" && screen === "game") setPaused(!paused);
+    if (firstPress && key === "r" && screen === "game") resetRace();
+    if (firstPress && event.code === "Space") toggleTraction();
+    if (firstPress && screen === "game" && !paused && drivingKeys.has(key)) keys.add(key);
   });
   window.addEventListener("keyup", event => {
     keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key);
