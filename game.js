@@ -32,7 +32,7 @@
   let paused = false;
   let level = 1;
   let unlockedLevel = Number(localStorage.getItem("traction-unlocked") || 1);
-  let bestTimes = JSON.parse(localStorage.getItem("traction-best-times") || "{}");
+  let bestTimes = loadBestTimes();
   let usedLowTraction = false;
   let track;
   let player;
@@ -242,6 +242,29 @@
     const secs = Math.floor(seconds % 60);
     const hundredths = Math.floor((seconds % 1) * 100);
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}`;
+  }
+
+  function loadBestTimes() {
+    const stored = localStorage.getItem("traction-best-times");
+    if (!stored) return {};
+    let parsed;
+    try {
+      parsed = JSON.parse(stored);
+    } catch (error) {
+      console.error("Ignoring invalid saved best times.", error);
+      return {};
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      console.warn("Ignoring invalid saved best times.");
+      return {};
+    }
+    const validEntries = Object.entries(parsed).filter(([key, time]) =>
+      (key === "1" || key === "2") && typeof time === "number" && Number.isFinite(time) && time >= 0
+    );
+    if (validEntries.length !== Object.keys(parsed).length) {
+      console.warn("Ignoring invalid saved best-time entries.");
+    }
+    return Object.fromEntries(validEntries);
   }
 
   function controlState() {
